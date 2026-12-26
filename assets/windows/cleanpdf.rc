@@ -1,0 +1,30 @@
+#include <winver.h>
+#define TEXT_(x) #x
+#define TEXT(x) TEXT_(x)
+#pragma code_page(65001)
+
+1 ICON "../../packaging/CleanPDF.ico"
+1 24 "cleanpdf.manifest"
+
+1 VERSIONINFO
+FILEVERSION VERSION_NUMBERS
+PRODUCTVERSION VERSION_NUMBERS
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "ProductName", "CleanPDF"
+      VALUE "FileDescription", "CleanPDF"
+      VALUE "OriginalFilename", "cleanpdf.exe"
+      VALUE "FileVersion", TEXT(VERSION_TEXT)
+      VALUE "ProductVersion", TEXT(VERSION_TEXT)
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END

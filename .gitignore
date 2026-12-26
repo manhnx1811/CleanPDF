@@ -1,0 +1,25 @@
+# Biên dịch
+/target/
+
+# Bộ cài và chương trình đã đóng gói
+/dist/
+/.wix/
+*.msi
+*.wixpdb
+*.cab
+
+# PDF xuất thử
+/ket-qua/
+*_clean.pdf
+*_clean (*).pdf
+
+# Tệp tạm
+*.log
+*.tmp
+*.bak
+
+# Trình soạn thảo và Windows
+/.vscode/
+/.idea/
+Thumbs.db
+Desktop.ini

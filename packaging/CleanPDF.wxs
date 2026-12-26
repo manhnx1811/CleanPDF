@@ -1,0 +1,45 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="CleanPDF" Manufacturer="CleanPDF" Version="$(var.Version)"
+           UpgradeCode="518447AE-DA1F-4461-BFE6-CC23FDDD2D02"
+           Scope="perUser" InstallerVersion="500" Compressed="yes">
+    <MajorUpgrade Schedule="afterInstallInitialize"
+                  DowngradeErrorMessage="A newer version of CleanPDF is already installed." />
+    <UIRef Id="CleanPDFSetup" />
+    <Property Id="INSTALLFOLDER" Secure="yes" />
+    <Property Id="PREVIOUSFOLDER">
+      <RegistrySearch Id="PreviousLocation" Root="HKCU" Key="Software\CleanPDF\Installer"
+                      Name="Location" Type="raw" />
+    </Property>
+    <SetProperty Id="INSTALLFOLDER" Value="[PREVIOUSFOLDER]" Before="CostFinalize"
+                 Condition="PREVIOUSFOLDER AND NOT INSTALLFOLDER" />
+    <Property Id="DESKTOPSHORTCUT" Secure="yes" />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="medium" />
+    <Icon Id="AppIcon" SourceFile="packaging\CleanPDF.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsDir" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="CleanPDF" />
+      </Directory>
+    </StandardDirectory>
+
+    <Feature Id="CleanPDF" Title="CleanPDF" Level="1">
+      <Component Id="DesktopLink" Directory="DesktopFolder" Guid="FD749A06-4773-478D-8454-24E84F72ABB5"
+                 Condition="DESKTOPSHORTCUT = &quot;1&quot;">
+        <RegistryValue Root="HKCU" Key="Software\CleanPDF\Installer" Name="DesktopShortcut"
+                       Type="integer" Value="1" KeyPath="yes"/>
+        <Shortcut Id="DesktopCleanPDF" Name="CleanPDF" Target="[#Launcher]"
+                  WorkingDirectory="INSTALLFOLDER" Icon="AppIcon" />
+      </Component>
+      <Component Id="Application" Directory="INSTALLFOLDER" Guid="5B145CFD-781D-4DB5-87F6-629DB62CF505">
+        <RegistryValue Root="HKCU" Key="Software\CleanPDF\Installer" Name="Location"
+                       Type="string" Value="[INSTALLFOLDER]" KeyPath="yes"/>
+        <File Id="Launcher" Source="$(var.Release)\cleanpdf.exe" />
+        <Shortcut Id="StartCleanPDF" Directory="ProgramMenuFolder" Name="CleanPDF"
+                  Target="[#Launcher]" WorkingDirectory="INSTALLFOLDER" Icon="AppIcon"/>
+        <RemoveFolder Id="RemoveApp" Directory="INSTALLFOLDER" On="uninstall" />
+        <!-- Only removed when no other program is left in it. -->
+        <RemoveFolder Id="RemovePrograms" Directory="ProgramsDir" On="uninstall" />
+      </Component>
+    </Feature>
+  </Package>
+</Wix>
